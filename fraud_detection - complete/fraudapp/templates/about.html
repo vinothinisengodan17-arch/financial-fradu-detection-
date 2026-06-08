@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <title>Fraud Detection | About</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="{% static 'layout/styles/layout.css' %}" rel="stylesheet" type="text/css" media="all">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- MODERN UI OVERRIDES --- */
+        body {
+            font-family: 'Inter', sans-serif !important;
+            color: #333 !important;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Kill old mobile menu */
+        nav select, .mobilemenu { display: none !important; }
+
+        /* Modern Top Bar */
+        .topbar-modern {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .topbar-modern ul { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; gap: 20px; }
+        .topbar-modern a { color: #94a3b8 !important; text-decoration: none !important; transition: color 0.3s; }
+        .topbar-modern a:hover { color: white !important; }
+
+        /* Modern Header */
+        .header-modern {
+            background-color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+        }
+        .header-modern h1 { margin: 0 !important; font-size: 1.8rem; font-weight: 800; }
+        .header-modern h1 a { color: #0f172a !important; text-decoration: none !important; }
+        .header-modern h1 span { color: #3b82f6 !important; }
+        
+        .nav-modern ul { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; gap: 30px; align-items: center; }
+        .nav-modern a { color: #475569 !important; text-decoration: none !important; font-weight: 600 !important; font-size: 1rem; transition: color 0.3s; }
+        .nav-modern a:hover, .nav-modern li.active a { color: #3b82f6 !important; }
+
+        /* Inner Hero */
+        .inner-hero-overlay {
+            background-color: #0f172a; 
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('{% static "images/demo/backgrounds/01.jpeg" %}');
+            background-size: cover; 
+            background-position: center; 
+            padding: 80px 20px !important; 
+            text-align: center; 
+            color: white;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .inner-hero-overlay h1 { font-size: 2.8rem !important; font-weight: 800 !important; margin: 0 !important; color: #fff !important; }
+
+        /* Content Card */
+        .content-card {
+            max-width: 1000px; 
+            margin: -40px auto 60px auto; 
+            background: white; 
+            padding: 50px;
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            position: relative; 
+            z-index: 10;
+        }
+        .content-card h2 { font-weight: 800; color: #0f172a; margin-bottom: 30px; font-size: 2rem; border-bottom: 3px solid #f1f5f9; padding-bottom: 15px; }
+        .content-card p { font-size: 1.1rem; line-height: 1.8; color: #475569; margin-bottom: 20px; }
+
+        .modern-img-right { float: right; margin: 10px 0 20px 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; max-width: 100%; }
+        .modern-img-left { float: left; margin: 10px 40px 20px 0; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; max-width: 100%; }
+        .clearfix::after { content: ""; clear: both; display: table; }
+    </style>
+</head>
+<body id="top">
+
+<div class="topbar-modern">
+    <div class="topbar-left">
+      <ul>
+        <li><a href="{% url 'home' %}"><i class="fas fa-shield-alt fa-lg"></i> Secure Portal</a></li>
+        <li><a href="#">About Framework</a></li>
+      </ul>
+    </div>
+    <div class="topbar-right">
+        <ul>
+            <li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </div>
+</div>
+
+<header class="header-modern"> 
+    <div class="logo-modern">
+      <h1><a href="{% url 'home' %}"><span>Fraud</span>Guard AI</a></h1>
+    </div>
+    <nav class="nav-modern"> 
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li class="active"><a href="#">About</a></li>
+        <li><a href="/predict">Predict Fraud</a></li> 
+        <li><a href="{% url 'login' %}">Login</a></li>
+      </ul>
+    </nav>
+</header>
+
+<div class="inner-hero-overlay">
+  <div> 
+      <h1>About The Framework</h1>
+      <p style="color: #94a3b8; margin-top: 10px; font-size: 1.1rem;">Understanding the technology behind our security systems.</p>
+  </div>
+</div>
+
+<div style="padding: 0 20px;">
+  <main class="content-card clearfix"> 
+      
+      <h2>Introduction to Fraud Detection</h2>
+      
+      <img class="modern-img-right" src="{% static 'images/demo/imgr.jpeg' %}" alt="Fraud Detection Dashboard">
+      
+      <p>Fraud detection has become a critical aspect of modern financial systems, as fraudulent activities continue to evolve and impact both businesses and consumers. Traditional methods of detecting fraud, such as rule-based systems, have limitations in recognizing complex patterns and adapting to new tactics used by fraudsters.</p>
+      
+      <p>Machine learning (ML) offers an innovative solution by leveraging large volumes of transactional data to identify fraudulent behavior with high accuracy. By using algorithms like decision trees, logistic regression, and neural networks, ML models can classify transactions as legitimate or fraudulent based on historical data, learning from patterns to make predictions on new data.</p>
+      
+      <img class="modern-img-left" src="{% static 'images/demo/imgl.jpeg' %}" alt="Machine Learning Network">
+      
+      <p>Integrating machine learning with Django, a popular web development framework, enhances the effectiveness and scalability of fraud detection systems. Django’s robust features allow developers to easily build web applications that can process transactions in real-time, providing immediate alerts when fraudulent activity is detected.</p>
+      
+      <p>Django also enables seamless integration with machine learning models, allowing businesses to deploy predictive models and monitor transactions continuously. This combination empowers businesses to quickly identify and block suspicious activities, reducing the financial and reputational risks associated with fraud.</p>
+      
+      <p>The impact of fraud detection systems extends beyond just preventing financial losses. Customers benefit from enhanced security, knowing that their sensitive data is protected and that their transactions are being monitored for fraud.</p>
+      
+      <p>This builds trust and confidence, improving customer retention and satisfaction. Additionally, machine learning models can adapt to emerging fraud tactics, ensuring that fraud detection systems remain relevant in an ever-changing landscape. As businesses strive for compliance with financial regulations such as PCI-DSS and GDPR, these systems also help ensure that organizations meet their legal obligations.</p>
+      
+      <p>In conclusion, fraud detection powered by machine learning and Django provides an effective, scalable, and adaptive solution for protecting financial transactions. With the ability to detect and prevent fraud in real-time, businesses can mitigate financial risks, protect customer data, and ensure compliance, all while maintaining a high level of customer trust.</p>
+
+  </main>
+</div>
+
+<div style="background-color: #0f172a;">
+  <div style="color: #94a3b8; padding: 25px 40px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;"> 
+    <p style="margin:0;">Copyright &copy; 2026 - All Rights Reserved - <strong style="color:white;">FraudGuard AI Detection</strong></p>
+    <p style="margin:0;">Powered by Django & Machine Learning</p>
+  </div>
+</div>
+
+<a id="backtotop" href="#top" style="display:none;"><i class="fas fa-chevron-up"></i></a>
+<script src="{% static 'layout/scripts/jquery.min.js' %}"></script>
+<script src="{% static 'layout/scripts/jquery.backtotop.js' %}"></script>
+</body>
+</html>

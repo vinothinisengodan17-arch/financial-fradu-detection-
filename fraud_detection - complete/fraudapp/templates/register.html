@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <title>Fraud Detection | Register</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="{% static 'layout/styles/layout.css' %}" rel="stylesheet" type="text/css" media="all">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- MODERN UI OVERRIDES --- */
+        body {
+            font-family: 'Inter', sans-serif !important;
+            color: #333 !important;
+            background-color: #f8fafc; 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Kill old mobile menu */
+        nav select, .mobilemenu { display: none !important; }
+
+        /* Modern Top Bar */
+        .topbar-modern {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .topbar-modern ul { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; gap: 20px; }
+        .topbar-modern a { color: #94a3b8 !important; text-decoration: none !important; transition: color 0.3s; }
+        .topbar-modern a:hover { color: white !important; }
+
+        /* Modern Header */
+        .header-modern {
+            background-color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+        }
+        .header-modern h1 { margin: 0 !important; font-size: 1.8rem; font-weight: 800; }
+        .header-modern h1 a { color: #0f172a !important; text-decoration: none !important; }
+        .header-modern h1 span { color: #3b82f6 !important; }
+        
+        .nav-modern ul { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; gap: 30px; align-items: center; }
+        .nav-modern a { color: #475569 !important; text-decoration: none !important; font-weight: 600 !important; font-size: 1rem; transition: color 0.3s; }
+        .nav-modern a:hover, .nav-modern li.active a { color: #3b82f6 !important; }
+
+        /* Auth Container & Card */
+        .auth-wrapper {
+            flex-grow: 1; /* Pushes footer to the bottom */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+        .auth-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #f1f5f9;
+        }
+        .auth-card h2 {
+            text-align: center;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #0f172a;
+            font-size: 2rem;
+        }
+        
+        /* Form Element Styling */
+        .form-item {
+            margin-bottom: 20px;
+        }
+        .form-item label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #475569;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box; 
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Submit Button */
+        #form-submit {
+            width: 100%;
+            background-color: #3b82f6;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        #form-submit:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Error States & Links */
+        #error-msg {
+            color: #ef4444;
+            background-color: #fef2f2;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid #fecaca;
+        }
+        #switch-form {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+        }
+        .text-link {
+            color: #3b82f6;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .text-link:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body id="top">
+
+<div class="topbar-modern">
+    <div class="topbar-left">
+      <ul>
+        <li><a href="{% url 'home' %}"><i class="fas fa-shield-alt fa-lg"></i> Secure Portal</a></li>
+        <li><a href="{% url 'about' %}">About Framework</a></li>
+      </ul>
+    </div>
+    <div class="topbar-right">
+        <ul>
+            <li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </div>
+</div>
+
+<header class="header-modern"> 
+    <div class="logo-modern">
+      <h1><a href="{% url 'home' %}"><span>Fraud</span>Guard AI</a></h1>
+    </div>
+    <nav class="nav-modern"> 
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="/predict">Predict Fraud</a></li> 
+        <li class="active"><a href="{% url 'register' %}">Register</a></li>
+      </ul>
+    </nav>
+</header>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+        
+        <form id="user-form" action="/register/" method="post">
+            {% csrf_token %}
+            
+            <div class="form-item">
+                <label for="register-username">Username</label>
+                <input id="register-username" class="form-input" type="text" name="username" placeholder="Choose a username" required>
+            </div>
+            
+            <div class="form-item">
+                <label for="register-email">Email Address</label>
+                <input id="register-email" class="form-input" type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-item">
+                <label for="register-password">Password</label>
+                <input id="register-password" class="form-input" type="password" name="password" placeholder="Create a strong password" required>
+            </div>
+            
+            <div class="form-item">
+                <label for="register-confirm-password">Confirm Password</label>
+                <input id="register-confirm-password" class="form-input" type="password" name="confirm-password" placeholder="Repeat your password" required>
+            </div>
+        
+            {% if error %}
+                <p id="error-msg"><i class="fas fa-exclamation-circle"></i> {{ error }}</p>
+            {% endif %}
+        
+            <input id="form-submit" type="submit" value="Register Now">
+        
+            <div id="switch-form">
+                <p>Already have an account? <a class="text-link" href="{% url 'login' %}">Login here</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div style="background-color: #0f172a; margin-top: auto;">
+  <div style="color: #94a3b8; padding: 25px 40px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;"> 
+    <p style="margin:0;">Copyright &copy; 2026 - All Rights Reserved - <strong style="color:white;">FraudGuard AI Detection</strong></p>
+    <p style="margin:0;">Powered by Django & Machine Learning</p>
+  </div>
+</div>
+
+<a id="backtotop" href="#top" style="display:none;"><i class="fas fa-chevron-up"></i></a>
+<script src="{% static 'layout/scripts/jquery.min.js' %}"></script>
+<script src="{% static 'layout/scripts/jquery.backtotop.js' %}"></script>
+</body>
+</html>

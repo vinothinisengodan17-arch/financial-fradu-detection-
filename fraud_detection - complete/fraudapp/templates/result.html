@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <title>Fraud Detection | Analysis Result</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="{% static 'layout/styles/layout.css' %}" rel="stylesheet" type="text/css" media="all">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* --- MODERN UI OVERRIDES --- */
+        body { font-family: 'Inter', sans-serif !important; color: #333 !important; background-color: #f8fafc; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Kill old mobile menu */
+        nav select, .mobilemenu { display: none !important; }
+
+        /* Modern Top Bar */
+        .topbar-modern { background-color: #0f172a; color: #94a3b8; padding: 10px 40px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+        .topbar-modern ul { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; gap: 20px; }
+        .topbar-modern a { color: #94a3b8 !important; text-decoration: none !important; transition: color 0.3s; }
+        .topbar-modern a:hover { color: white !important; }
+
+        /* Modern Header */
+        .header-modern { background-color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); position: relative; z-index: 100; }
+        .header-modern h1 { margin: 0 !important; font-size: 1.8rem; font-weight: 800; }
+        .header-modern h1 a { color: #0f172a !important; text-decoration: none !important; }
+        .header-modern h1 span { color: #3b82f6 !important; }
+        
+        .nav-modern ul { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; gap: 30px; align-items: center; }
+        .nav-modern a { color: #475569 !important; text-decoration: none !important; font-weight: 600 !important; font-size: 1rem; transition: color 0.3s; }
+        .nav-modern a:hover, .nav-modern li.active a { color: #3b82f6 !important; }
+
+        /* Inner Hero Section */
+        .inner-hero-overlay {
+            background-color: #0f172a; 
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('{% static "images/demo/backgrounds/01.jpeg" %}');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 20px !important;
+            text-align: center;
+            color: white;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .inner-hero-overlay h1 { font-size: 2.5rem !important; font-weight: 800 !important; margin: 0 !important; color: #fff !important; }
+
+        /* Result Dashboard */
+        .dashboard-wrapper { flex-grow: 1; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; }
+        .result-card { background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 900px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+        @media (max-width: 768px) { .result-card { grid-template-columns: 1fr; } }
+
+        /* Left Side: Verdict Details */
+        .verdict-section { padding: 50px 40px; display: flex; flex-direction: column; justify-content: center; }
+        .status-badge { display: inline-block; padding: 8px 16px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; width: fit-content; }
+        
+        {% if result == 'Fraudulent' %}
+            .verdict-section { background: linear-gradient(135deg, #fff 0%, #fef2f2 100%); }
+            .status-badge { background-color: #fee2e2; color: #ef4444; border: 1px solid #fecaca; }
+            .verdict-title { color: #ef4444; }
+        {% else %}
+            .verdict-section { background: linear-gradient(135deg, #fff 0%, #f0fdf4 100%); }
+            .status-badge { background-color: #dcfce3; color: #10b981; border: 1px solid #bbf7d0; }
+            .verdict-title { color: #10b981; }
+        {% endif %}
+
+        .verdict-title { font-size: 2.5rem; font-weight: 800; margin: 0 0 10px 0; }
+        .confidence-score { font-size: 1.2rem; color: #475569; margin-bottom: 30px; font-weight: 600; }
+        .model-info { background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; color: #64748b; font-size: 0.9rem; margin-bottom: 30px; }
+        
+        .btn-back { background-color: #0f172a; color: white !important; padding: 14px 24px; border-radius: 8px; font-weight: 600; text-align: center; text-decoration: none; transition: all 0.3s ease; }
+        .btn-back:hover { background-color: #3b82f6; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+
+        /* Right Side: Graph Details */
+        .graph-section { padding: 50px 40px; background: white; border-left: 1px solid #f1f5f9; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .graph-section h3 { font-weight: 700; color: #0f172a; margin-bottom: 20px; }
+        .chart-container { width: 100%; max-width: 250px; aspect-ratio: 1; }
+    </style>
+</head>
+<body id="top">
+
+<div class="topbar-modern">
+    <div class="topbar-left">
+      <ul>
+        <li><a href="{% url 'home' %}"><i class="fas fa-shield-alt fa-lg"></i> Secure Portal</a></li>
+        <li><a href="{% url 'about' %}">About Framework</a></li>
+      </ul>
+    </div>
+    <div class="topbar-right">
+        <ul>
+            <li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </div>
+</div>
+
+<header class="header-modern"> 
+    <div class="logo-modern">
+      <h1><a href="{% url 'home' %}"><span>Fraud</span>Guard AI</a></h1>
+    </div>
+    <nav class="nav-modern"> 
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li class="active"><a href="/predict">Predict Fraud</a></li> 
+        <li><a href="{% url 'login' %}">Login</a></li>
+      </ul>
+    </nav>
+</header>
+
+<div class="inner-hero-overlay">
+  <div> 
+      <h1>Analysis Report</h1>
+  </div>
+</div>
+
+<div class="dashboard-wrapper">
+    
+    {% if result %}
+    <div class="result-card">
+        
+        <div class="verdict-section">
+            <div class="status-badge">
+                {% if result == 'Fraudulent' %}<i class="fas fa-exclamation-triangle"></i> ALERT{% else %}<i class="fas fa-check-circle"></i> CLEARED{% endif %}
+            </div>
+            
+            <h2 class="verdict-title">{{ result }}</h2>
+            
+            <div class="confidence-score">
+                AI Confidence Score: <strong>{{ confidence }}%</strong>
+            </div>
+            
+            <div class="model-info">
+                <i class="fas fa-microchip"></i> Engine Used: <strong>{{ model_used }}</strong><br>
+                <span style="font-size: 0.8rem; margin-top: 5px; display: block;">Processed via advanced machine learning parameters.</span>
+            </div>
+            
+            <a href="{% url 'predict' %}" class="btn-back"><i class="fas fa-arrow-left"></i> Analyze Another Transaction</a>
+        </div>
+        
+        <div class="graph-section">
+            <h3>Probability Breakdown</h3>
+            <div class="chart-container">
+                <canvas id="probabilityChart"></canvas>
+            </div>
+        </div>
+        
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 50px;">
+        <h2>No data received.</h2>
+        <a href="{% url 'predict' %}" class="btn-back" style="display:inline-block; margin-top: 20px;">Go to Predictor</a>
+    </div>
+    {% endif %}
+
+</div>
+
+<div style="background-color: #0f172a; margin-top: auto;">
+  <div style="color: #94a3b8; padding: 25px 40px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;"> 
+    <p style="margin:0;">Copyright &copy; 2026 - All Rights Reserved - <strong style="color:white;">FraudGuard AI Detection</strong></p>
+    <p style="margin:0;">Powered by Django & Machine Learning</p>
+  </div>
+</div>
+
+<a id="backtotop" href="#top" style="display:none;"><i class="fas fa-chevron-up"></i></a>
+
+<script src="{% static 'layout/scripts/jquery.min.js' %}"></script>
+<script src="{% static 'layout/scripts/jquery.backtotop.js' %}"></script>
+
+{% if result %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('probabilityChart').getContext('2d');
+        
+        // Grab data passed from Django context safely
+        const safeProb = parseFloat("{{ safe_prob|default:'0' }}");
+        const fraudProb = parseFloat("{{ fraud_prob|default:'0' }}");
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Safe', 'Fraudulent'],
+                datasets: [{
+                    data: [safeProb, fraudProb],
+                    backgroundColor: [
+                        '#10b981', // Emerald green for Safe
+                        '#ef4444'  // Red for Fraud
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                cutout: '75%', // Makes the donut thinner/thicker
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: "'Inter', sans-serif",
+                                size: 14
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endif %}
+
+</body>
+</html>

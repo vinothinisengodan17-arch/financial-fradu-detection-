@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <title>Fraud Detection | AI-Powered Security</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="{% static 'layout/styles/layout.css' %}" rel="stylesheet" type="text/css" media="all">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- AGGRESSIVE UI OVERRIDES --- */
+        body {
+            font-family: 'Inter', sans-serif !important;
+            color: #333 !important;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* 1. Kill the old mobile menu script output */
+        select, .mobilemenu { display: none !important; }
+
+        /* 2. Top Bar Flexbox Fix */
+        .topbar-modern {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .topbar-modern ul {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex;
+            gap: 20px;
+        }
+        .topbar-modern a {
+            color: #94a3b8 !important;
+            text-decoration: none !important;
+            transition: color 0.3s;
+        }
+        .topbar-modern a:hover { color: white !important; }
+
+        /* 3. Main Navigation Flexbox Fix */
+        .header-modern {
+            background-color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+        }
+        .header-modern h1 {
+            margin: 0 !important;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .header-modern h1 a {
+            color: #0f172a !important;
+            text-decoration: none !important;
+        }
+        .header-modern h1 span { color: #3b82f6 !important; }
+        
+        .nav-modern ul {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-modern a {
+            color: #475569 !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        .nav-modern a:hover, .nav-modern li.active a {
+            color: #3b82f6 !important;
+        }
+
+        /* Hero Section */
+        .hero-overlay {
+            background-color: #0f172a; 
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('{% static "images/demo/backgrounds/01.jpeg" %}');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px !important;
+            text-align: center;
+            color: white;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .hero-overlay h3.heading {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 20px !important;
+            background: linear-gradient(to right, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: none !important; 
+        }
+        .hero-overlay p {
+            font-size: 1.2rem !important;
+            max-width: 800px;
+            margin: 0 auto 40px auto !important;
+            line-height: 1.6 !important;
+            color: #e2e8f0 !important;
+        }
+
+        /* Buttons */
+        .modern-btn-primary {
+            background-color: #3b82f6 !important;
+            color: white !important;
+            padding: 14px 32px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px;
+            border: none;
+        }
+        .modern-btn-primary:hover { background-color: #2563eb !important; transform: translateY(-3px); }
+        
+        .modern-btn-secondary {
+            background-color: transparent !important;
+            color: white !important;
+            padding: 12px 32px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            border: 2px solid #3b82f6 !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px;
+        }
+        .modern-btn-secondary:hover { background-color: rgba(59, 130, 246, 0.15) !important; transform: translateY(-3px); }
+
+        /* Modern CSS Grid */
+        .modern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Impact Cards */
+        .impact-card {
+            background: white !important;
+            padding: 40px 30px !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+        .impact-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important; }
+        .impact-card i { color: #3b82f6 !important; margin-bottom: 25px !important; }
+        .impact-card h6 { font-size: 1.3rem !important; font-weight: 700 !important; margin-bottom: 15px !important; color: #0f172a !important; text-transform: none !important;}
+        .impact-card p { font-size: 1rem !important; color: #64748b !important; line-height: 1.6; margin: 0; }
+
+        /* Crucial Section Gradient */
+        .gradient-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+            padding: 80px 20px !important;
+            margin: 60px 0 !important;
+        }
+        .crucial-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background: white !important;
+            padding: 35px !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+        }
+        .crucial-box i { font-size: 3rem !important; }
+        .crucial-box h6 { font-weight: 700 !important; font-size: 1.3rem !important; margin-bottom: 10px !important; color: #0f172a !important; text-transform: none !important;}
+        .crucial-box p { color: #475569 !important; line-height: 1.6; margin: 0;}
+    </style>
+</head>
+<body id="top">
+
+<div class="topbar-modern">
+    <div class="topbar-left">
+      <ul>
+        <li><a href="#"><i class="fas fa-shield-alt fa-lg"></i> Secure Portal</a></li>
+        <li><a href="{% url 'about' %}">About Framework</a></li>
+      </ul>
+    </div>
+    <div class="topbar-right">
+        <ul>
+            <li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </div>
+</div>
+
+<header class="header-modern"> 
+    <div class="logo-modern">
+      <h1><a href="#"><span>Fraud</span>Guard AI</a></h1>
+    </div>
+    <nav class="nav-modern"> 
+      <ul>
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="/predict">Predict Fraud</a></li> 
+        <li><a href="{% url 'login' %}">Login</a></li>
+      </ul>
+    </nav>
+</header>
+
+<div class="hero-overlay">
+  <div style="max-width: 1000px; margin: 0 auto;"> 
+      <h3 class="heading">Securing Transactions with Advanced AI</h3>
+      <p>Financial fraud costs the global economy billions every year. Our machine learning framework identifies anomalies and fraudulent behavior in real-time, empowering businesses to mitigate risks, secure assets, and protect their customers instantly.</p>
+      <div>
+          <a class="modern-btn-primary" href="/predict">Try Predictor</a>
+          <a class="modern-btn-secondary" href="{% url 'about' %}">Learn How It Works</a>
+      </div>
+  </div>
+</div>
+
+<div style="padding: 60px 0;">
+  <section> 
+    <div style="text-align: center; margin-bottom: 50px;">
+      <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a; margin-bottom: 10px;">The Impact of Security & Compliance</h2>
+      <p style="color: #64748b; font-size: 1.1rem; text-transform: none;">How automated detection transforms financial ecosystems.</p>
+    </div>
+    
+    <div class="modern-grid">
+      <div class="impact-card">
+        <i class="fas fa-chart-line fa-4x"></i>
+        <h6>Drastic Loss Reduction</h6>
+        <p>Machine learning models identify fraudulent patterns instantly, halting suspicious transactions before they clear. This proactive defense minimizes chargebacks and direct financial hemorrhaging.</p>
+      </div>
+      
+      <div class="impact-card">
+        <i class="fas fa-users fa-4x"></i>
+        <h6>Enhanced User Trust</h6>
+        <p>When customers know their funds are protected by state-of-the-art AI, satisfaction skyrockets. Seamless, invisible security measures foster long-term loyalty and platform confidence.</p>
+      </div>
+      
+      <div class="impact-card">
+        <i class="fas fa-file-contract fa-4x"></i>
+        <h6>Effortless Compliance</h6>
+        <p>Navigate strict regulatory landscapes (like PCI-DSS and GDPR) with ease. Automated flagging and robust reporting reduce legal risks and protect your institution from heavy regulatory fines.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="gradient-section">
+  <section> 
+    <div style="text-align: center; margin-bottom: 50px;">
+      <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a;">Why Detection is Crucial</h2>
+    </div>
+    
+    <div class="modern-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+      <div class="crucial-box">
+        <i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i>
+        <div>
+            <h6>The Threat Landscape</h6>
+            <p>Fraudulent activities—from sophisticated credit card skimming to complex identity theft networks—result in devastating economic impacts. As digital transactions grow, so does the surface area for malicious actors to exploit vulnerabilities.</p>
+        </div>
+      </div>
+      
+      <div class="crucial-box">
+        <i class="fas fa-microchip" style="color: #10b981;"></i> 
+        <div>
+            <h6>The AI Advantage</h6>
+            <p>Traditional rule-based systems are no longer enough. Machine learning systems analyze thousands of features—such as device IDs, transaction history, and location data—in milliseconds to accurately separate legitimate users from bad actors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div style="background-color: #0f172a;">
+  <div style="color: #94a3b8; padding: 25px 40px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;"> 
+    <p style="margin:0;">Copyright &copy; 2026 - All Rights Reserved - <strong style="color:white;">FraudGuard AI Detection</strong></p>
+    <p style="margin:0;">Powered by Django & Machine Learning</p>
+  </div>
+</div>
+
+<a id="backtotop" href="#top" style="display:none;"><i class="fas fa-chevron-up"></i></a>
+<script src="{% static 'layout/scripts/jquery.min.js' %}"></script>
+<script src="{% static 'layout/scripts/jquery.backtotop.js' %}"></script>
+</body>
+</html>
